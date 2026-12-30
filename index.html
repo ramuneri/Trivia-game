@@ -1,0 +1,618 @@
+<!doctype html><html lang="lt"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Proto katės • Protmūšis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#201d2b;background:radial-gradient(#dedbea 1px,transparent 1.3px) 0 0/19px 19px,#faf9ff;font:16px 'Trebuchet MS',Arial,sans-serif;--ink:#201d2b;--line:2px solid var(--ink)}
+button,input,textarea{font:inherit;color:inherit}button,.btn{background:white;border:var(--line);border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:2px 3px var(--ink);transition:transform .13s}button:hover,.btn:hover{transform:translateY(-2px);background:#f0ebff}button:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.35;cursor:default;transform:none}.plain{background:none;border:0;box-shadow:none;padding:9px}.main{background:#ffda50}.main:hover{background:#ffcb17}.purple{background:#c9b5ff}.red{color:#ab2144}svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle}
+header{background:white;border-bottom:var(--line)}nav,main{max-width:1260px;width:92%;margin:auto}nav,.flex,.bar,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{min-height:80px;padding:12px 0}.brand{font-size:25px;font-weight:1000;letter-spacing:-1.3px;gap:7px}.brand svg{width:46px;height:44px}.space{flex:1}.bar{justify-content:space-between;margin:38px 0 26px}.bar .main{font-size:18px;padding:14px 26px}h1,h2,p{margin:0}h1{font-size:clamp(32px,3.8vw,52px);letter-spacing:-.055em;font-weight:1000;overflow-wrap:anywhere}h2{font-size:26px;letter-spacing:-1px}small,.muted,#status{font-size:14px;color:#625e72}.sub{margin-top:7px;gap:9px}.board{display:grid;grid-template-columns:repeat(var(--n),minmax(158px,1fr));gap:14px;padding:4px 5px 8px 1px;overflow:auto}.col{display:grid;gap:12px;grid-row:1/span var(--r);grid-template-rows:subgrid}
+.cat,.tile{width:100%;border-radius:15px;position:relative;overflow-wrap:anywhere}.cat{background:var(--c);min-height:68px;font-size:18px;font-weight:900;padding:12px;box-shadow:2px 3px var(--ink)}.tile{background:color-mix(in srgb,var(--c) 16%,white);min-height:clamp(74px,10vh,110px);font-size:clamp(25px,2.4vw,36px);font-weight:1000;letter-spacing:-1px;border-color:#393446;box-shadow:1px 2px #393446}.tile svg{position:absolute;right:11px;top:10px;width:17px;height:17px;color:#696478}.tile:hover,.cat:hover,.ready{background:var(--c)}.ready svg{color:inherit}.foot{margin:18px 0 36px}.foot button{border:2px dashed #817a93;box-shadow:none;background:#ffffff90;font-size:15px}.foot button:hover{background:white}
+dialog{width:min(590px,94%);max-height:92dvh;background:#fffeff;border:var(--line);box-shadow:5px 6px var(--ink);border-radius:22px;padding:25px;color:inherit}dialog::backdrop{background:#1b143b88;backdrop-filter:blur(4px)}.top{justify-content:space-between;margin-bottom:16px}.end{margin-top:22px;justify-content:flex-end;padding:2px 3px 5px}input,textarea{width:100%;min-width:0;border:2px solid #ccc9d9;padding:12px;border-radius:11px;background:#faf9ff}input:focus,textarea:focus{outline:2px solid #9a7ce0}textarea{resize:vertical;min-height:84px}label{display:block;font-weight:bold;margin:16px 0 6px}.upload{font-size:14px;padding:6px 0;color:#6942ac;cursor:pointer;display:inline-flex;gap:6px;align-items:center;margin:3px 0}img{display:block;max-width:100%;max-height:18vh;margin:auto;border-radius:12px}.team{padding:9px;border-radius:14px;background:var(--c);margin:7px 0;font-weight:bold;overflow-wrap:anywhere}.team input{flex:1;width:90px;background:white}.team button{padding:6px 10px}.score{font-variant-numeric:tabular-nums;font-weight:900;font-size:21px}.scores{margin:20px 0;justify-content:center}.scores .team{border:var(--line);flex:1;min-width:180px;padding:14px}.question{text-align:center;background:white;border:var(--line);border-radius:20px;padding:24px;min-height:44vh;display:grid;align-content:center;justify-items:center;gap:20px;overflow-wrap:anywhere}.question img{max-height:37vh}.question h2{white-space:pre-wrap;font-size:clamp(26px,3vw,48px);max-width:100%}.answer{color:#5733a6}.file{border-bottom:1px solid #dad6e7;padding:12px 0}.file b{flex:1;min-width:90px;overflow-wrap:anywhere}#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:14px;padding:14px 22px;z-index:10}#notice:empty{display:none}.error{color:#ad173d;margin-top:8px}main{padding-bottom:30px}
+@media(max-width:760px){.brand{font-size:20px}.brand svg{width:37px}nav button,.bar button{font-size:14px;padding:9px}nav{gap:5px;min-height:65px}.hide{display:none}.bar{margin:22px 0 16px}.bar .main{padding:10px 19px;font-size:16px}.board{gap:9px;grid-template-columns:repeat(var(--n),minmax(130px,1fr))}.cat{font-size:16px}.tile{min-height:70px}.tile svg{top:6px;right:6px}.foot{gap:6px}.foot button{padding:9px}.col{gap:9px}dialog{padding:17px}.flex{gap:8px}}
+.swapbar{background:#ffedab;border:var(--line);border-radius:14px;padding:8px 14px;margin-bottom:12px;position:sticky;top:6px;z-index:3}
+.swapping .cat:disabled{opacity:1}
+.swapping .tile{flex-direction:column;gap:4px;padding:8px;font-size:23px}
+.swapping small{color:inherit;letter-spacing:0;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.swapping .picked,.swapping .picked:hover{background:var(--ink);color:white;box-shadow:inset 0 0 0 3px #ffda50}
+.music{background:#f3efff;border:2px solid #d5c7fc;padding:12px;border-radius:14px;margin:9px 0}
+.music summary{cursor:pointer;font-weight:bold;color:#553295}
+.music p,.music input{margin-top:8px}.music small{display:block;margin-top:5px}.music input[type=range]{accent-color:#7342c6;padding:0;margin:14px 0}.music .space{min-width:120px}.music button{font-size:15px}.question .songbtn{font-size:22px;padding:18px 30px}
+#awardHint{color:#6634a1;font-size:17px}
+#awardHint:empty{display:none}
+.scores button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:none}
+.questionBar{flex-wrap:nowrap}.questionBar h2{overflow-wrap:anywhere;min-width:0}.closeQuestion{flex:none;width:46px;height:46px;padding:0;border-radius:50%}.closeQuestion svg{width:24px;height:24px}
+body{min-height:100vh;--paper:#fff;--faint:#f3efff;--border:#201d2b;--accent:#6741ac;--text:#201d2b;--dim:#625e72}
+.homeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(345px,100%),1fr));gap:22px;margin-bottom:28px}
+.gameCard{background:var(--paper);border:var(--line);border-radius:20px;box-shadow:4px 5px var(--border);overflow:hidden;display:flex;flex-direction:column}
+.cover{background:var(--cover);border-bottom:var(--line);padding:18px 22px;position:relative;display:flex;justify-content:center;align-items:center;min-height:130px;color:#201d2b}
+.preview{display:grid;gap:4px;width:46%;height:105px;transform:rotate(-5deg);padding:7px;background:#fff;border-radius:12px;border:2px solid #201d2b;box-shadow:3px 4px #201d2b}
+.preview i{background:var(--c);border-radius:3px;border:1px solid #221e31}
+.cover .mascot{width:75px;height:72px;margin:26px 0 0 -7px;transform:rotate(10deg)}
+.cover:before,.cover:after{content:'✦';position:absolute;left:8%;top:20%;font-size:30px}.cover:after{left:auto;top:56%;right:9%;font-size:21px}
+.gameInfo{padding:21px;display:flex;flex-direction:column;flex:1;gap:12px}
+.gameInfo h2{flex:1;overflow-wrap:anywhere}.gameInfo .muted{line-height:1.55}.gameInfo .flex{flex-wrap:nowrap;gap:7px}
+.gameInfo button{padding:10px 12px}.gameInfo .main{flex:1}
+.homeActions{border-top:1px solid var(--dim);padding:20px 0;line-height:1.6}.homeActions p{max-width:660px}
+.emptyHome{grid-column:1/-1;text-align:center;padding:50px 20px;align-items:center;gap:15px}.emptyHome svg.mascot{height:90px;width:100px}
+.themes{display:grid;gap:12px;padding:8px 4px}
+.themes button{justify-content:flex-start;gap:16px;text-align:left;background:var(--paper);color:var(--text)}
+.themes button[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
+.sample{width:82px;height:54px;display:flex;gap:5px;border-radius:10px;padding:10px;border:1px solid #807d93}
+.sample i{flex:1;border-radius:4px}
+nav .settings{min-width:42px}
+body[data-theme=dark],body[data-theme=party]{--paper:#19191e;--faint:#26262e;--dim:#c7c5d3;--border:#07070a;--text:#faf9ff;--ink:#06060b;--line:2px solid #504e5d;--accent:#d5b9ff;background:#0b0b0e;color:var(--text)}
+body[data-theme=party]{--paper:#131632;--faint:#202344;--dim:#e3ddf2;--line:2px solid #968056;--accent:#ffdc81;background:radial-gradient(ellipse at 50% 0,#33215688,transparent 65%),#080b22;background-attachment:fixed}
+#sky{display:none;pointer-events:none;position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(#ffe49e99 1px,transparent 1.5px) 0 0/79px 83px,radial-gradient(#fff9 1px,transparent 1.4px) 36px 29px/109px 121px}
+#sky svg{position:absolute;width:clamp(170px,24vw,400px);height:auto;opacity:.65}
+[data-theme=party] #sky{display:block}
+[data-theme=party] h1,[data-theme=party] .brand{color:#ffdc81}
+[data-theme=party] .cover{background:linear-gradient(125deg,#302657,#14142e);color:#ffd76b}
+[data-theme=party] .mascot,[data-theme] .brand svg{filter:drop-shadow(0 0 2px #fff)}
+body[data-theme] :is(header,dialog,.question,.gameCard){background:var(--paper)}
+body[data-theme] :is(small,.muted,#status){color:var(--dim)}
+body[data-theme] :is(button,.btn){color:#201d2b}
+body[data-theme] :is(.plain,.foot button,textarea,input,.music){color:var(--text);background:var(--faint);border-color:#66637a}
+body[data-theme] .plain:hover,body[data-theme] .foot button:hover{background:#48445c}
+body[data-theme] :is(.team,.team input,.swapbar,.cat,.tile small){color:#201d2b}
+body[data-theme] .team input{background:#fff}
+body[data-theme] :is(.answer,.upload,.music summary,#awardHint){color:var(--accent)}
+body[data-theme] :is(.error,.red){color:#ffa3b2}
+body[data-theme] .team .red{background:white;color:#ae2249}
+body[data-theme] .tile:not(.ready):not(:hover){background:var(--faint);color:var(--text)}
+body[data-theme] .tile svg{color:inherit}
+body[data-theme] .swapping .tile small{color:inherit}
+body[data-theme] .swapping .picked,body[data-theme] .scores button[aria-pressed=true],body[data-theme] .themes button{color:var(--text)}
+body[data-theme=party] .main{background:linear-gradient(115deg,#ffe9a7,#f4be56)}
+body[data-theme=party] .col:nth-child(3n+1){--c:#ffe19a!important}
+body[data-theme=party] .col:nth-child(3n+2){--c:#d4beff!important}
+body[data-theme=party] .col:nth-child(3n){--c:#ffaecf!important}
+@media(max-width:650px){.gameInfo{padding:14px}.gameInfo button{font-size:14px;padding:10px 8px}.homeActions{align-items:flex-start}.homeActions p{flex-basis:100%}.cover{min-height:110px}.gameInfo .flex{flex-wrap:wrap}}
+dialog:has(.podium){width:min(820px,95vw);padding:clamp(14px,3vw,34px);overflow-x:hidden}
+dialog:has(.podium) .top{justify-content:center;position:relative;padding:0 40px;text-align:center}
+dialog:has(.podium) h2{font-size:clamp(24px,3.8vw,40px);line-height:1.15}
+dialog:has(.podium) .top button{position:absolute;right:0;top:0}
+dialog:has(.podium) .end{justify-content:center}
+.podium{display:flex;align-items:end;justify-content:center;gap:clamp(4px,1vw,12px);padding-top:12px;border-bottom:3px solid var(--dim)}
+.place{flex:1;min-width:0;max-width:48%;text-align:center;overflow-wrap:anywhere;animation:rise .52s ease-out backwards}
+.rank1{order:2;--metal:#ffdc57;--shade:#f7a922;--height:clamp(112px,20vh,188px);animation-delay:.22s}
+.rank2{order:1;--metal:#ebf3ff;--shade:#9faec7;--height:clamp(84px,14vh,134px);animation-delay:.1s}
+.rank3{order:3;--metal:#ffc18c;--shade:#ce7742;--height:clamp(64px,10vh,96px)}
+.champ{width:clamp(55px,9vw,95px);height:auto;transform:rotate(-7deg);margin:0 auto 6px;filter:drop-shadow(0 4px 10px #ffc64655)}
+.winners{display:grid;gap:4px;font-size:clamp(16px,2.4vw,25px);letter-spacing:-.03em}
+.points{margin:6px 0 13px;font-size:clamp(15px,2.2vw,22px);font-weight:bold;font-variant-numeric:tabular-nums;color:var(--dim)}
+.step{display:grid;place-items:center;height:var(--height);border:2px solid #231c30;border-bottom:0;border-radius:16px 16px 0 0;background:linear-gradient(125deg,#fff5 0 19%,transparent 19% 23%,#fff3 23% 30%,transparent 30%),linear-gradient(155deg,var(--metal) 22%,var(--shade));box-shadow:inset 0 7px #fff5}
+.step span{color:#241d30;font-size:clamp(34px,5vw,62px);font-weight:1000;text-shadow:1px 2px #fff8}
+.tieNote{text-align:center;margin:14px auto;color:var(--dim);font-size:14px}
+.otherRank{display:grid;grid-template-columns:32px 1fr auto;align-items:center;padding:13px;border-bottom:1px solid var(--dim);gap:10px;overflow-wrap:anywhere}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:20px}
+.confetti i{position:absolute;top:-18px;width:7px;height:13px;animation:fall 3s ease-in both}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}}
+@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translate(24px,100vh) rotate(700deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}.place{animation:none}}
+@media(max-width:540px){dialog:has(.podium) .end button{font-size:14px;padding:9px}.step{border-radius:10px 10px 0 0}.place:only-child{max-width:90%}}
+</style>
+<header><nav id="nav"></nav></header><main id="app"></main><dialog id="dlg"></dialog><div role="status" id="notice"></div>
+<script>
+const $=id=>document.getElementById(id),dlg=$('dlg'),app=$('app'),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const paths={edit:'M15 5l4 4M4 20l5-1L21 7a2.83 2.83 0 0 0-4-4L5 15z',plus:'M5 12h14M12 5v14',check:'M4 12l5 5L20 6',folder:'M2 7V4h8l3 3h9v13H2z',x:'M5 5l14 14M19 5L5 19',save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',team:'M4 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M18 4q6 4 0 7m0 4q4 1 3 6',pic:'M3 3h18v18H3zM3 17l7-7 5 5 3-3 3 3M16 7h.1',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',play:'M6 4l14 8-14 8z',cols:'M3 4h18v16H3zM12 4v16',rows:'M3 4h18v16H3zM3 12h18'}
+function icon(i){return '<svg viewBox="0 0 24 24" fill="'+(i=='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'}
+const logo='<div class="brand"><svg viewBox="0 0 52 48"><path d="M4 27L6 5Q7 1 20 11Q26 10 32 11Q47 0 47 6L49 28Q49 45 26 45T4 27" fill="#201d2b"/><g fill="#ffdb4d"><ellipse cx="17" cy="25" rx="6" ry="7"/><ellipse cx="35" cy="25" rx="6" ry="7"/></g><path d="M18 22v6m18-6v6" stroke="#201d2b" stroke-width="4" stroke-linecap="round"/><path d="M21 34q3 4 5 0 3 4 5 0" fill="none" stroke="white" stroke-width="2"/></svg>Proto katės</div>'
+const colors=['#c9b4ff','#ffb8d3','#ffda61','#90e5c4','#9bcaff','#ffae84']
+const b=(label,fn,cl='',i='',title='')=>'<button class="'+cl+'" onclick="'+fn+'" '+(title?'aria-label="'+esc(title)+'" title="'+esc(title)+'"':'')+'>'+(i?icon(i):'')+label+'</button>'
+const closeBtn=b('','dlg.close()','plain','x','Uždaryti')
+function modal(title,body){stopSong();dlg.innerHTML='<div class="flex top"><h2>'+esc(title)+'</h2>'+closeBtn+'</div>'+body+'<p class="error" id="err"></p>';dlg.showModal();dlg.scrollTop=0}
+let clock
+function say(s){if(dlg.open){$('err').textContent=s;return} $('notice').textContent=s;clearTimeout(clock);clock=setTimeout(()=>$('notice').textContent='',3500)}
+const fresh=()=>({id:crypto.randomUUID(),title:'Mano protmūšis',cats:Array(5).fill(''),points:[100,200,300,400,500],cells:{},teams:['1 komanda','2 komanda'],run:null})
+let g=fresh(),db,playing=false,selected='',revision=0,status='Saugoma…'
+function storage(s){status=s;if($('status'))$('status').textContent=s}
+let pendingSave=Promise.resolve(true)
+function save(){g.updated=Date.now();let complete;pendingSave=new Promise(done=>complete=done);const v=++revision;storage('Saugoma…');function fail(){complete(false);if(v==revision)storage('Neišsaugota! Atsisiųsk kopiją.')}try{const t=db.transaction('games','readwrite');t.objectStore('games').put(g);t.oncomplete=()=>{complete(true);if(v==revision)storage('Išsaugota naršyklėje')};t.onabort=fail;try{localStorage.setItem('activeGame',g.id)}catch{}}catch{fail()}}
+const nameOf=i=>g.cats[i]||'Kategorija '+(i+1),count=()=>Object.keys(g.cells).length
+let swapFrom=null
+paths.swap='M3 7h18l-4-4M21 17H3l4 4'
+function flipCells(game,a,b){
+  const first=game.cells[a],second=game.cells[b]
+  if(a===b||(!first&&!second))return
+  const cells={...game.cells}
+  if(second)cells[a]=second
+  else delete cells[a]
+  if(first)cells[b]=first
+  else delete cells[b]
+  game.cells=cells
+  if(game.run)game.run.done=game.run.done.map(k=>k===a?b:k===b?a:k)
+}
+function swapMode(){
+  if(!count())return say('Pirmiausia pridėk bent vieną klausimą.')
+  const board=app.querySelector('.board')
+  board.classList.add('swapping')
+  $('swapBtn').hidden=true
+  board.insertAdjacentHTML('beforebegin','<div class="flex swapbar"><b class="space" id="swapHint">Pasirink pirmą klausimą.</b>'+b('Atšaukti','leaveSwap()','plain','x')+'</div>')
+  board.querySelectorAll('.col').forEach((col,i)=>{
+    col.querySelector('.cat').disabled=true
+    col.querySelectorAll('.tile').forEach((tile,j)=>{
+      const k=i+'-'+j,q=g.cells[k],label=q?(q.q||'Paveikslėlis'):'Tuščia vieta'
+      tile.disabled=!q
+      tile.setAttribute('aria-label',nameOf(i)+' · '+g.points[j]+' · '+label)
+      tile.innerHTML='<span>'+g.points[j]+'</span><small>'+esc(label)+'</small>'
+      tile.onclick=()=>pickSwap(k,tile)
+    })
+  })
+}
+function leaveSwap(){
+  const left=app.querySelector('.board').scrollLeft
+  render()
+  app.querySelector('.board').scrollLeft=left
+}
+function pickSwap(k,tile){
+  if(swapFrom===k){leaveSwap();return}
+  if(!swapFrom){
+    if(!g.cells[k])return
+    swapFrom=k
+    tile.classList.add('picked')
+    tile.setAttribute('aria-pressed','true')
+    app.querySelectorAll('.tile').forEach(t=>t.disabled=false)
+    $('swapHint').textContent='Pasirink kitą klausimą arba tuščią langelį. Taškai lieka langeliuose.'
+    return
+  }
+  const moved=!g.cells[k]
+  flipCells(g,swapFrom,k)
+  save()
+  leaveSwap()
+  say(moved?'Klausimas perkeltas.':'Klausimai sukeisti vietomis.')
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open&&app.querySelector('.swapping'))leaveSwap()})
+function render(){
+stopSong()
+swapFrom=null
+let r=g.run,edit=!playing
+$('nav').innerHTML=logo+'<div class="space"></div>'+settingsButton()+(!selected?b('Mano žaidimai','goHome()','plain','folder'):'')+(edit?b('<span class="hide">Atsisiųsti kopiją</span>','downloadGame()','','save','Atsisiųsti kopiją'):b('Redaguoti','exitGame()','plain','edit')+b('','fullscreen()','plain','full','Visas ekranas')+b('Rezultatai','results()','main'))
+let controls=edit?'<span id="swapBtn">'+b('Sukeisti vietomis','swapMode()','','swap')+'</span>'+b('Komandos · '+g.teams.length,'teams()','','team')+b(r?'Tęsti':'Žaisti','start()','main','play')+(r?b('Iš naujo','restartGame()','plain'):''):''
+app.innerHTML='<div class="bar"><div><div class="flex"><h1>'+esc(g.title)+'</h1>'+(edit?b('','rename(-1)','plain','edit','Keisti pavadinimą'):'')+'</div><div class="flex sub muted">'+(edit?'Klausimai <b>'+count()+' / '+g.points.length*g.cats.length+'</b> · <span id="status">'+status+'</span>':'Liko klausimų <b>'+(count()-r.done.length)+'</b>')+'</div></div><div class="flex">'+controls+'</div></div>'
+if(playing&&selected){
+  question()
+  if(answerSeen){
+    for(const button of document.querySelectorAll('nav button:not([aria-label])')){
+      button.disabled=true
+      button.title='Pirmiausia baik klausimą'
+    }
+  }
+  return
+}
+let html='<div class="board" style="--n:'+g.cats.length+';--r:'+(g.points.length+1)+'">'
+g.cats.forEach((c,i)=>{
+html+='<div class="col" style="--c:'+colors[i%6]+'">'+(edit?b(esc(nameOf(i))+' '+icon('edit'),'rename('+i+')','cat'):'<div class="cat flex" style="justify-content:center;border:var(--line);text-align:center">'+esc(nameOf(i))+'</div>')
+g.points.forEach((p,j)=>{let k=i+'-'+j,q=g.cells[k],used=r?.done.includes(k)
+html+=edit?b(p+icon(q?'check':'plus'),'cell('+i+','+j+')','tile '+(q?'ready':''),'',q?q.q||'Keisti klausimą':'Pridėti klausimą už '+p):!q||used?'<button disabled class="tile">'+(q?'✓':'–')+'</button>':b(p,'choose('+i+','+j+')','tile ready')})
+html+='</div>'})
+app.innerHTML+=html+'</div>'+(edit?'<div class="flex foot">'+b('Kategorija','addCat()','','plus')+b('Eilutė','addRow()','','plus')+b('Keisti taškus','points()','','rows')+'<div class="space"></div><small>Spustelėk taškų langelį ir įrašyk klausimą.</small></div>':scores())
+}
+function change(){dlg.close();save();render()}
+function rename(i){modal(i<0?'Žaidimo pavadinimas':'Kategorijos pavadinimas','<input id="title" maxlength="90" value="'+esc(i<0?g.title:g.cats[i])+'" placeholder="'+(i<0?'Pavadinimas':nameOf(i))+'"><div class="flex end">'+(i>=0&&g.cats.length>1?b('Pašalinti','removeLine('+i+',true)','plain red'):'')+b('Išsaugoti','renameDone('+i+')','main')+'</div>');$('title').select();$('title').onkeydown=e=>{if(e.key=='Enter')renameDone(i)}}
+function renameDone(i){let v=$('title').value.trim();if(i<0)g.title=v||'Mano protmūšis';else g.cats[i]=v;change()}
+function addCat(){g.cats.push('');save();render();document.querySelector('.board').scrollLeft=1e6;rename(g.cats.length-1)}
+function addRow(){g.points.push(g.points.at(-1)+100);save();render();document.querySelector('.foot').scrollIntoView()}
+function points(){modal('Eilučių taškai',g.points.map((p,j)=>'<div class="flex file">'+(j+1)+'.<input type="number" min="1" class="space pts" value="'+p+'">'+(g.points.length>1?b('','removeLine('+j+',false)','plain red','x','Pašalinti eilutę'):'')+'</div>').join('')+'<div class="flex end">'+b('Išsaugoti','setPoints()','main')+'</div>')}
+function valid(n){return Number.isSafeInteger(n)&&n>0&&n<=1000000000}
+function setPoints(){let arr=Array.from(document.querySelectorAll('.pts'),e=>+e.value);if(!arr.every(valid))return say('Įrašyk teigiamus sveikuosius skaičius iki milijardo.');g.points=arr;change()}
+function removeLine(i,col){if(!confirm('Pašalinti '+(col?'kategoriją':'eilutę')+' su visais jos klausimais?'))return
+let next={},done=[];for(let [k,v] of Object.entries(g.cells)){let a=k.split('-').map(Number),n=col?0:1;if(a[n]==i)continue;if(a[n]>i)a[n]--;next[a.join('-')]=v;if(g.run?.done.includes(k))done.push(a.join('-'))}
+g.cells=next;if(g.run)g.run.done=done;(col?g.cats:g.points).splice(i,1);change()}
+let ctx,source,playID=0,activeBtn,cache,loadingSong=false
+let nextSecond=null, segment=null
+function songButtons(song){
+ return '<div class="flex" id="songButtons" style="justify-content:center">'+
+ b('Groti · '+song.len+' sek.','playSong(g.cells[selected].song,this)','main songbtn','play')+
+ '<button id="moreSong" class="songbtn purple" disabled onclick="extendSong(this)">Dar 2 sek.</button></div>'
+}
+function updateSongButtons(){
+ const more=$('moreSong')
+ if(!more)return
+ const song=g.cells[selected]?.song
+ if(!song)return
+ const left=song.total-nextSecond
+ more.disabled=activeBtn!==more&&(!!activeBtn||nextSecond===null||left<=0)
+ more.previousElementSibling.disabled=activeBtn===more
+ if(activeBtn!==more)more.textContent=left<=0?'Įrašo pabaiga':left<2?'Groti iki galo':'Dar 2 sek.'
+}
+function extendSong(button){
+ if(activeBtn===button){stopSong();return}
+ const song=g.cells[selected]?.song
+ if(!song||activeBtn||nextSecond===null||nextSecond>=song.total)return
+ playSong({...song,start:nextSecond,len:Math.min(2,song.total-nextSecond)},button)
+}
+function stopSong(){
+  if(segment){
+    nextSecond=Math.min(segment.end,segment.from+Math.max(0,ctx.currentTime-segment.at))
+    segment=null
+  }
+  playID++
+  if(source){source.onended=null;source.stop();source=null}
+  if(activeBtn){activeBtn.innerHTML=activeBtn.dataset.label;activeBtn=null}
+  updateSongButtons()
+}
+dlg.addEventListener('close',stopSong)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSong()})
+function clockTime(n){return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function youtubeTime(s){
+ try{
+ const u=new URL(s.trim())
+ if(!['youtu.be','www.youtube.com','youtube.com','m.youtube.com','music.youtube.com','www.youtube-nocookie.com'].includes(u.hostname)||!['http:','https:'].includes(u.protocol))return null
+ const v=u.searchParams.get('t')||u.searchParams.get('start')||new URLSearchParams(u.hash.slice(1)).get('t')
+ if(!v)return 0
+ if(/^\d+$/.test(v))return +v
+ const m=v.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/)
+ return m?Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0):null
+ }catch{return null}
+}
+function validSong(s){
+ return s===undefined||!!(s&&typeof s.data==='string'&&/^data:audio\/[^;,]+;base64,[A-Za-z0-9+/]+=*$/.test(s.data)&&Number.isInteger(s.start)&&s.start>=0&&Number.isInteger(s.len)&&s.len>=1&&s.len<=10&&Number.isFinite(s.total)&&s.total>=s.start+s.len)
+}
+function songEditor(){
+ loadingSong=false
+ const box=document.createElement('details')
+ box.className='music';box.open=!!draft.song
+ box.innerHTML=`<summary>♫ &nbsp; Atspėk dainą</summary>
+ <p class="muted">Žaidėjai girdės tik pasirinktą ištrauką. Pavadinimą įrašyk į atsakymą.</p>
+ <label for="songFile">Garso failas</label><input id="songFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg">
+ <small id="songFileHint">Įkelk savo MP3, WAV arba kitą naršyklės palaikomą garso failą.</small>
+ <label for="songURL">Pradžios laikas iš „YouTube“ nuorodos (nebūtina)</label>
+ <input id="songURL" type="url" placeholder="https://youtu.be/…?t=42">
+ <small id="urlHint">Nuoroda nustato tik laiką. Garsas grojamas iš failo.</small>
+ <div class="flex"><label class="space">Pradžia (sek.)<input type="number" min="0" step="1" id="songStart"></label>
+ <label class="space">Trukmė (1–10 sek.)<input type="number" min="1" max="10" step="1" id="songLen"></label></div>
+ <input type="range" min="0" max="60" step="1" id="songRange" aria-label="Ištraukos pradžia">
+ <div class="flex"><strong id="songInterval" class="space"></strong><button id="listen" class="purple">▶ Perklausyti</button></div>
+ <button class="plain red" id="dropSong">Pašalinti garsą</button><div id="audioError" class="error" role="status"></div>`
+ $('qmedia').after(box)
+ const start=$('songStart'),len=$('songLen'),range=$('songRange'),url=$('songURL')
+ start.value=draft.song?.start??0;len.value=draft.song?.len??5
+ function refresh(){
+   stopSong()
+   const s=draft.song,n=+start.value,l=+len.value
+   range.max=s?Math.max(0,Math.floor(s.total)-l):Math.max(60,n+l)
+   range.value=n
+   range.disabled=!s
+   $('listen').disabled=!s||loadingSong
+   $('dropSong').hidden=!s
+   $('dropSong').style.display=s?'':'none'
+   $('songInterval').textContent=clockTime(n)+' – '+clockTime(n+l)
+   $('songFileHint').textContent=s?'Įrašas pridėtas · '+clockTime(Math.floor(s.total)):'Įkelk MP3, WAV ar kitą garso failą.'
+   $('audioError').textContent=s&&!readSong()?'Pasirink 1–10 sek. atkarpą, kuri telpa į įrašą.':''
+ }
+ start.oninput=len.oninput=refresh
+ range.oninput=()=>{start.value=range.value;refresh()}
+ url.oninput=()=>{
+   let t=youtubeTime(url.value)
+   if(t!==null&&Number.isSafeInteger(t)){start.value=t;refresh()}
+   $('urlHint').textContent=!url.value?'Nuoroda nustato tik laiką.':t===null?'Neatpažinta nuoroda. Laiką gali įrašyti ranka.':'Pradžia '+clockTime(t)+'. Garsui reikia failo.'
+ }
+ $('songFile').onchange=async e=>{
+   const f=e.target.files[0],d=draft
+   if(!f)return
+   loadingSong=true;refresh();$('audioError').textContent='Skaitomas garso failas…';e.target.disabled=true
+   try{
+    ctx??=new AudioContext()
+    const buffer=await ctx.decodeAudioData(await f.arrayBuffer())
+    if(buffer.duration<1)throw Error()
+    const data=await readMedia(f.slice(0,f.size,'audio/octet-stream'))
+    if(d!==draft||!box.isConnected)return
+    cache={data,buffer};d.song={data,total:buffer.duration}
+    if(!+start.value)len.value=Math.min(+len.value,Math.floor(buffer.duration))
+    loadingSong=false;refresh()
+   }catch{if(box.isConnected){loadingSong=false;refresh();$('audioError').textContent='Failo perskaityti nepavyko. Pasirink bent 1 sek. MP3 arba WAV įrašą.'}}
+   finally{e.target.disabled=false;e.target.value=''}
+ }
+ $('listen').onclick=()=>{let s=readSong();if(s)playSong(s,$('listen'))}
+ $('dropSong').onclick=()=>{delete draft.song;cache=null;url.value='';url.oninput();start.value=0;len.value=5;refresh()}
+ refresh()
+}
+function readSong(){
+ if(!draft.song||!$('songStart').value)return null
+ const s={...draft.song,start:+$('songStart').value,len:+$('songLen').value}
+ return validSong(s)?s:null
+}
+async function playSong(s,button){
+ const wasPlaying=activeBtn===button
+ stopSong()
+ if(wasPlaying)return
+ const token=playID
+ activeBtn=button;button.dataset.label=button.innerHTML;button.textContent='■ Stabdyti';updateSongButtons()
+ try{
+   ctx??=new AudioContext()
+   await ctx.resume()
+   if(token!==playID)return
+   if(cache?.data!==s.data){
+    const raw=atob(s.data.split(',')[1]),bytes=new Uint8Array(raw.length)
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+    const buffer=await ctx.decodeAudioData(bytes.buffer)
+    if(token!==playID)return
+    cache={data:s.data,buffer}
+   }
+   source=ctx.createBufferSource()
+   source.buffer=cache.buffer
+   source.connect(ctx.destination)
+   source.onended=()=>{
+     if(token!==playID)return
+     if(segment){nextSecond=segment.end;segment=null}
+     source=null;stopSong()
+   }
+   source.start(0,s.start,s.len)
+   if(button.parentElement?.id==='songButtons'){
+     segment={from:s.start,end:Math.min(s.total,s.start+s.len),at:ctx.currentTime}
+   }
+ }catch{if(token===playID){stopSong();say('Nepavyko paleisti ištraukos. Patikrink garso failą.')}}
+}
+let draft,key,pending=0
+function cell(i,j){key=i+'-'+j;draft={q:'',a:'',qi:'',ai:'',...g.cells[key]};pending=0
+modal(nameOf(i)+' · '+g.points[j],['q','a'].map(t=>'<label for="'+t+'">'+(t=='q'?'Klausimas':'Atsakymas')+'</label><textarea id="'+t+'" placeholder="'+(t=='q'?'Įrašyk klausimą arba įkelk paveikslėlį':'Įrašyk atsakymą (nebūtina)')+'">'+esc(draft[t])+'</textarea><div id="'+t+'media"></div>').join('')+'<div class="flex end">'+(g.cells[key]?b('Ištrinti','deleteCell()','plain red'):'')+b('Atšaukti','dlg.close()','plain')+b('Išsaugoti','saveCell()','main','check')+'</div>')
+songEditor();for(let t of ['q','a']){media(t);$(t).onpaste=e=>pasteMedia(e,t)}}
+function remote(s){try{let u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&u.href===s}catch{return false}}
+function media(t){
+let src=draft[t+'i'],box=$(t+'media')
+box.innerHTML=(src?'<img referrerpolicy="no-referrer" alt="Prisegtas vaizdas" src="'+esc(src)+'">':'')+'<div class="flex"><label class="upload">'+icon('pic')+(src?'Pakeisti':'Įkelti nuotrauką arba GIF')+'<input hidden type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif"></label>'+b('GIF nuoroda',"linkBox('"+t+"')",'plain')+(src?b('Pašalinti',"clearImage('"+t+"')",'plain red'):'')+'</div><div id="'+t+'link" hidden><div class="flex"><input type="url" class="space" placeholder="https://…/vaizdas.gif" aria-label="Tiesioginė GIF nuoroda">'+b('Įkelti',"loadLink('"+t+"')",'purple')+'</div></div><small id="'+t+'hint"></small>'
+box.querySelector('input').onchange=e=>upload(e.target.files[0],t)
+if(remote(src))$(t+'hint').textContent='Vaizdas susietas nuoroda. Jam rodyti reikės interneto.'
+else if(src.startsWith('data:image/png')&&!hasAnimation(src))$(t+'hint').textContent='Tai statinis PNG. Jei norėjai animacijos, įkelk originalų GIF failą arba jo nuorodą.'
+}
+function linkBox(t){let box=$(t+'link');box.hidden=!box.hidden;if(!box.hidden)box.querySelector('input').focus()}
+function loadLink(t){let s=$(t+'link').querySelector('input').value.trim();try{s=new URL(s).href}catch{}if(!remote(s))return say('Įklijuok tiesioginę HTTPS paveikslėlio nuorodą.');upload(s,t)}
+function clearImage(t){draft[t+'i']='';media(t)}
+const imageOK=s=>typeof s=='string'&&(!s||remote(s)||/^data:image\/(gif|png|jpeg|webp|avif);base64,[A-Za-z0-9+/]+=*$/.test(s))
+function hasAnimation(src){
+let raw=atob(src.slice(src.indexOf(',')+1))
+if(raw.startsWith('GIF')){
+let skip=p=>raw.charCodeAt(p)&128?6<<(raw.charCodeAt(p)&7):0
+let i=13+skip(10),frames=0
+while(i<raw.length){
+let id=raw.charCodeAt(i++)
+if(id===44){if(++frames>1)return true;i+=10+skip(i+8)}
+else if(id===33)i++
+else break
+while(i<raw.length){let n=raw.charCodeAt(i++);if(!n)break;i+=n}
+}
+return false}
+return raw.includes('acTL')||raw.includes('ANIM')||raw.includes('avis')
+}
+function pasteMedia(e,t){
+let data=e.clipboardData,files=Array.from(data.files),gif=files.find(f=>f.type==='image/gif'),file=files.find(f=>f.type.startsWith('image/'))
+let tpl=document.createElement('template');tpl.innerHTML=data.getData('text/html')
+let img=tpl.content.querySelector('img'),url=img?.getAttribute('src')||'',plain=data.getData('text/plain').trim()
+if(!url&&/^https:\/\/\S+\.gif([?#].*)?$/i.test(plain))url=plain
+if(!url&&data.getData('text/uri-list')&&file)url=data.getData('text/uri-list').split('\n')[0].trim()
+if(!imageOK(url))url=''
+let candidate=gif||url||file
+if(candidate){e.preventDefault();upload(candidate,t,file)}
+}
+function readMedia(blob){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob)})}
+function checkMedia(src){return new Promise((ok,no)=>{let img=new Image(),timer=setTimeout(no,12000);img.referrerPolicy='no-referrer';img.onload=()=>{clearTimeout(timer);ok(src)};img.onerror=()=>{clearTimeout(timer);no()};img.src=src})}
+async function upload(item,t,fallback){
+if(!item)return
+let d=draft;if(pending)return say('Palauk, kol įsikels vaizdas.')
+pending++;$('err').textContent='Įkeliama…'
+try{
+let src
+if(typeof item==='string'&&remote(item)){
+try{
+let res=await fetch(item,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)})
+if(!res.ok)throw 0
+let blob=await res.blob(),head=await blob.slice(0,6).text()
+if(head==='GIF89a'||head==='GIF87a')blob=blob.slice(0,blob.size,'image/gif')
+src=await readMedia(blob)
+if(!imageOK(src))throw 0
+await checkMedia(src)
+}catch{
+try{src=await checkMedia(item)}catch{if(!fallback)throw 0;src=await readMedia(fallback)}
+}
+}else src=typeof item==='string'?item:await readMedia(item)
+if(!src||!imageOK(src))throw 0
+await checkMedia(src)
+if(d!==draft||!$(t+'media'))return
+d[t+'i']=src;media(t);$('err').textContent=''
+if(!remote(src)&&src.startsWith('data:image/gif'))$(t+'hint').textContent=hasAnimation(src)?'✓ Įkeltas animuotas GIF.':'GIF turi tik vieną kadrą. Pasirink animuotą failą.'
+}catch{if(d===draft&&$(t+'media'))say('Vaizdo įkelti nepavyko. Atsisiųsk originalų GIF ir įkelk jį iš įrenginio.')}
+finally{if(d===draft)pending--}
+}
+function saveCell(){
+if(loadingSong)return say('Palauk, kol įsikels garso failas.')
+if(draft.song){const clip=readSong();if(!clip)return say('Patikrink ištraukos pradžią ir trukmę.');draft.song=clip}
+else if($('songURL').value.trim())return say('Pridėk garso failą arba išvalyk nuorodą.')
+if(pending)return say('Palauk, kol įsikels vaizdas.');draft.q=$('q').value.trim();draft.a=$('a').value.trim();if(!draft.q&&draft.song)draft.q='Atspėk dainą!';if(!draft.q&&!draft.qi)return say('Įrašyk klausimą arba pridėk paveikslėlį.');g.cells[key]=draft;change()}
+function deleteCell(){if(confirm('Ištrinti klausimą ir atsakymą?')){delete g.cells[key];if(g.run)g.run.done=g.run.done.filter(k=>k!==key);change()}}
+let names
+function teams(){names=[...g.teams];teamForm()}
+function teamForm(){modal('Komandos',names.map((n,i)=>'<div class="flex team" style="--c:'+colors[i%6]+'">'+(i+1)+'<input aria-label="Komandos pavadinimas" maxlength="50" value="'+esc(n)+'" oninput="names['+i+']=this.value">'+(names.length>1?b('','names.splice('+i+',1);teamForm()','plain','x','Pašalinti komandą'):'')+'</div>').join('')+b('Pridėti komandą','addTeam()','plain','plus')+(g.run?'<p class="muted">Pakeitus komandas, dabartiniai rezultatai bus išvalyti.</p>':'')+'<div class="flex end">'+b('Išsaugoti','saveTeams(false)','plain')+b('Žaisti','saveTeams(true)','main','play')+'</div>')}
+function addTeam(){names.push((names.length+1)+' komanda');teamForm();dlg.querySelectorAll('input')[names.length-1].select()}
+function saveTeams(play){let arr=names.map((n,i)=>n.trim()||(i+1)+' komanda');if(g.run&&(JSON.stringify(arr)!=JSON.stringify(g.teams))){if(!confirm('Pradėti iš naujo ir išvalyti rezultatus?'))return;g.run=null}g.teams=arr;change();if(play)start()}
+function restartGame(){
+  dlg.close()
+  g.run=null
+  selected=''
+  reveal=false
+  delta=[]
+  if(!count()){exitGame();save();return}
+  start()
+  scrollTo(0,0)
+}
+function start(){if(!count())return say('Pirmiausia pridėk bent vieną klausimą.');if(!g.run)g.run={scores:g.teams.map(()=>0),done:[]};playing=true;selected='';save();render();if(g.run.done.length==count())results()}
+function exitGame(){playing=false;selected='';render()}
+function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>say('Naršyklė neleidžia įjungti viso ekrano.'));else say('Viso ekrano režimas nepalaikomas.')}
+let reveal,delta,answerSeen=false
+function toggleAnswer(){
+  reveal=!reveal
+  if(reveal)answerSeen=true
+  render()
+}
+function needsAward(){return answerSeen&&!delta.some(value=>value>0)}
+function updateAward(){
+  const required=needsAward()
+  if(answerSeen)$('finishQuestion').disabled=required
+  $('awardHint').textContent=required?'Paspausk + prie bent vienos komandos, kad galėtum baigti klausimą.':''
+  delta.forEach((v,i)=>{
+    const score=$('s'+i)
+    score.style.color=v>0?'#006134':v<0?'#971433':''
+    score.nextElementSibling.setAttribute('aria-pressed',String(v>0))
+    score.previousElementSibling.setAttribute('aria-pressed',String(v<0))
+  })
+}
+function choose(i,j){answerSeen=false;nextSecond=null;selected=i+'-'+j;reveal=false;delta=g.teams.map(()=>0);render();scrollTo(0,0)}
+function scores(){return '<div class="flex scores">'+g.teams.map((n,i)=>'<div class="team flex" style="--c:'+colors[i%6]+'"><span class="space">'+esc(n)+'</span>'+(selected?b('−','award('+i+',-1)','','','Atimti taškus'):'')+'<span class="score" id="s'+i+'">'+(g.run.scores[i]+(selected?delta[i]:0))+'</span>'+(selected?b('+','award('+i+',1)','','','Pridėti taškų'):'')+'</div>').join('')+'</div>'}
+function award(i,n){let p=g.points[+selected.split('-')[1]];delta[i]=delta[i]===p*n?0:p*n;$('s'+i).textContent=g.run.scores[i]+delta[i];updateAward()}
+function closeQuestion(){
+  if(answerSeen)return
+  selected=''
+  delta=[]
+  render()
+}
+function question(){
+ const [i,j]=selected.split('-'),q=g.cells[selected],t=reveal?'a':'q'
+ const leave=answerSeen?'':b('','closeQuestion()','closeQuestion','x','Išeiti iš klausimo')
+ const finishButton=answerSeen?'<button class="main" id="finishQuestion" onclick="finish()" aria-describedby="awardHint">'+icon('check')+'Baigti klausimą</button>':''
+ app.innerHTML='<div class="bar questionBar"><h2>'+esc(nameOf(+i))+' · '+g.points[j]+' tšk.</h2>'+leave+'</div><div class="question"><b>'+(reveal?'ATSAKYMAS':'KLAUSIMAS')+'</b>'+(q[t+'i']?'<img referrerpolicy="no-referrer" src="'+esc(q[t+'i'])+'" alt="Paveikslėlis">':'')+'<h2 class="'+(reveal?'answer':'')+'">'+esc(q[t]||(!q[t+'i']?'Atsakymas neįrašytas':''))+'</h2>'+(!reveal&&q.song?songButtons(q.song):'')+'<div class="flex">'+b(reveal?'Rodyti klausimą':'Rodyti atsakymą','toggleAnswer()','purple')+finishButton+'</div><strong id="awardHint" role="status"></strong></div>'+scores()+'<center class="muted">Paspausk + arba − prie komandos. Pakartotinis paspaudimas atšaukia pasirinkimą. Taškai įskaitomi baigus klausimą.</center>';updateSongButtons();updateAward()}
+function finish(){if(!selected||!answerSeen||needsAward())return;let r=g.run;r.done.push(selected);r.scores=r.scores.map((n,i)=>n+delta[i]);selected='';save();render();if(r.done.length===count())results()}
+function standings(names,scores){
+ const sorted=names.map((name,i)=>({name,points:scores[i]})).sort((a,b)=>b.points-a.points)
+ const groups=[]
+ sorted.forEach(({name,points},i)=>{
+  if(groups.at(-1)?.points!==points)groups.push({rank:i+1,points,names:[]})
+  groups.at(-1).names.push(name)
+ })
+ return groups
+}
+function podiumStep({rank,points,names}){
+ const crown=rank===1?'<svg class="champ" viewBox="0 0 100 76" aria-hidden="true"><g stroke="#241c32" stroke-width="3" stroke-linejoin="round"><path fill="#ffe479" d="M22 56 13 19 36 32 50 9 64 32 87 19 78 56Z"/><path fill="#ffb628" d="M22 56 17 35 38 45 50 29 62 45 83 35 78 56Z" stroke="none"/><rect x="20" y="52" width="60" height="13" rx="5" fill="#ffda50"/><g fill="#ffda50"><circle cx="13" cy="18" r="6"/><circle cx="50" cy="9" r="6"/><circle cx="87" cy="18" r="6"/></g><path fill="#ff85b4" d="m50 37 7 9-7 9-7-9Z"/></g></svg>':''
+ return `<section class="place rank${rank}" aria-label="${rank} vieta">${crown}<div class="winners">${names.map(n=>'<strong>'+esc(n)+'</strong>').join('')}</div><div class="points">${points} tšk.</div><div class="step"><span>${rank}</span></div></section>`
+}
+function results(){
+ const final=g.run.done.length===count()
+ const groups=standings(g.teams,g.run.scores)
+ const steps=groups.filter(x=>x.rank<=3)
+ const rest=groups.filter(x=>x.rank>3).map(x=>`<div class="otherRank"><b>${x.rank}.</b><div>${x.names.map(esc).join('<br>')}</div><b>${x.points} tšk.</b></div>`).join('')
+ const info=steps.some(x=>x.names.length>1)?'<p class="tieNote">Vienodai taškų surinkusios komandos dalijasi vieta.</p>':''
+ const confetti=final?'<div class="confetti" aria-hidden="true">'+Array.from({length:44},(_,i)=>`<i style="left:${(i*37)%100}%;background:${colors[i%6]};animation-delay:${i%11*.09}s;animation-duration:${2+i%8*.19}s"></i>`).join('')+'</div>':''
+ modal(final?'Žaidimas baigtas!':'Dabartiniai rezultatai',
+ `<div class="podium">${steps.map(podiumStep).join('')}</div>`+info+rest+
+ '<div class="flex end">'+b('Mano žaidimai','goHome()','plain','folder')+b('Į redaktorių','dlg.close();exitGame()','plain')+
+ b('Žaisti iš naujo','restartGame()',final?'main':'plain','play')+(final?'':b('Tęsti žaidimą','dlg.close()','main','play'))+'</div>'+confetti)
+}
+let collection=[],theme='light'
+const themeList=[['light','Šviesi','#fff','#ba9af5','#ffafce','#80ddbb'],['dark','Tamsi','#101014','#8470bd','#544c70','#393947'],['party','Naujųjų metų','#090f30','#ffd878','#d0baff','#fa98c4']]
+paths.gear='M9 3l.6-1h4.8l.6 3 2 1 3-1 2 4-2 2v2l2 2-2 4-3-1-2 1-.6 3H9.6L9 19l-2-1-3 1-2-4 2-2v-2L2 9l2-4 3 1 2-1zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0'
+const settingsButton=()=>b('<span class="hide">Nustatymai</span>','settings()','plain settings','gear','Nustatymai')
+function applyTheme(v){
+ theme=themeList.some(t=>t[0]===v)?v:'light'
+ if(theme==='light')delete document.body.dataset.theme
+ else document.body.dataset.theme=theme
+ if(theme==='party'&&!$('sky')){
+ const sky=document.createElement('div');sky.id='sky';sky.setAttribute('aria-hidden','true')
+ sky.innerHTML=['left:-7%;top:18%','right:-4%;top:5%','left:34%;bottom:-12%','right:6%;bottom:3%'].map((pos,k)=>`<svg viewBox="-110 -110 220 220" style="${pos}" fill="none" stroke="${['#ffcc6d','#d5a5ff','#ff9ebc','#ffe295'][k]}" stroke-linecap="round">${Array.from({length:28},(_,i)=>`<g transform="rotate(${i*360/28})"><path d="M0 16v${i%2?40:59}m0 7v3" stroke-width="${i%2?1:1.6}"/><circle cy="${i%2?74:97}" r="1.2"/></g>`).join('')}</svg>`).join('')
+ document.body.prepend(sky)
+ }
+}
+function settings(){
+ modal('Nustatymai','<p>Žaidimo tema</p><div class="themes">'+themeList.map(([v,n,bg,...swatches],i)=>`<button aria-pressed="${v===theme}" onclick="setTheme(${i})"><span class="sample" style="background:${bg}">${swatches.map(c=>'<i style="background:'+c+'"></i>').join('')}</span><span class="space">${n}</span><span>${v===theme?icon('check'):''}</span></button>`).join('')+'</div><div class="flex end">'+b('Gerai','dlg.close()','main')+'</div>')
+}
+function setTheme(i){
+ applyTheme(themeList[i][0])
+ dlg.querySelectorAll('.themes button').forEach((el,j)=>{el.setAttribute('aria-pressed',j===i);el.lastElementChild.innerHTML=j===i?icon('check'):''})
+ try{localStorage.setItem('protoKatesTheme',theme)}catch{say('Tema galios tik šį kartą.')}
+}
+function boot(){
+ try{applyTheme(localStorage.getItem('protoKatesTheme'))}catch{}
+ try{
+ const req=indexedDB.open('ProtoKates',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('games',{keyPath:'id'})
+ req.onsuccess=()=>{db=req.result;library()}
+ req.onerror=storageError
+ req.onblocked=storageError
+ }catch{storageError()}
+}
+function storageError(){
+ $('nav').innerHTML=logo
+ app.innerHTML='<div class="bar"><h2>Nepavyko atverti naršyklės saugyklos</h2></div><p>Patikrink naršyklės nustatymus ir bandyk dar kartą. Neišvalyk svetainės duomenų.</p><div class="foot">'+b('Bandyti dar kartą','location.reload()')+'</div>'
+}
+function library(){
+ if(selected&&answerSeen)return
+ stopSong();dlg.close();playing=false;selected='';swapFrom=null
+ const show=all=>{
+ let last
+ try{last=localStorage.getItem('activeGame')}catch{}
+ collection=all.sort((a,b)=>Number(b.id===last)-Number(a.id===last)||(b.updated||0)-(a.updated||0)||a.title.localeCompare(b.title,'lt'))
+ $('nav').innerHTML=logo+'<div class="space"></div>'+settingsButton()
+ const cat=logo.slice(logo.indexOf('<svg'),logo.indexOf('</svg>')+6).replace('<svg','<svg class="mascot" aria-hidden="true"')
+ const cards=collection.map((x,i)=>{
+ const n=Object.keys(x.cells).length,done=x.run?.done.length||0,cols=Math.min(x.cats.length,6),rows=Math.min(x.points.length,5)
+ const mini=Array.from({length:cols*rows},(_,j)=>'<i style="--c:'+colors[(j%cols+i)%6]+';opacity:'+(x.cells[(j%cols)+'-'+Math.floor(j/cols)]?1:.4)+'"></i>').join('')
+ const statusText=!n?'Tuščia lenta':done===n?'Žaidimas baigtas':x.run?'Atsakyta '+done+' iš '+n:'Paruošta žaisti'
+ return `<article class="gameCard"><div class="cover" aria-hidden="true" style="--cover:${colors[i%6]}"><div class="preview" style="grid-template-columns:repeat(${cols},1fr)">${mini}</div>${cat}</div><div class="gameInfo"><small>${statusText}</small><h2>${esc(x.title)}</h2><p class="muted">Kategorijos · ${x.cats.length} &nbsp; Klausimai · ${n} &nbsp; Komandos · ${x.teams.length}</p><div class="flex">${n?b(done===n?'Rezultatai':x.run?'Tęsti':'Žaisti','selectGame('+i+',true)','main','play'):''}${b(n?'Redaguoti':'Kurti klausimus','selectGame('+i+',false)',n?'':'main','edit')}${b('•••','gameOptions('+i+')','plain','','Žaidimo parinktys')}</div></div></article>`
+ }).join('')
+ app.innerHTML='<div class="bar"><div><h1>Mano žaidimai</h1><p class="muted sub">Šioje naršyklėje išsaugota žaidimų · '+all.length+'</p></div>'+b('Naujas žaidimas','newGame()','main','plus')+'</div><section class="homeGrid">'+(cards||'<div class="gameCard emptyHome">'+cat+'<h2>Sukurk pirmąjį protmūšį</h2><p>Paspausk „Naujas žaidimas“ arba įkelk išsaugotą kopiją.</p></div>')+'</section><div class="flex homeActions"><p class="muted space">Žaidimai saugomi tik šioje naršyklėje. Atsisiųsk kopiją su klausimais, įkeltais failais ir rezultatais. Įkeliant kopiją esami žaidimai išliks.</p>'+(all.length?b('Atsisiųsti visus','downloadAll()','','save'):'')+b('Įkelti kopiją',"$('restore').click()",'purple','folder')+'<input id="restore" type="file" accept=".json,application/json" hidden onchange="importGame(this.files[0]);this.value=\'\'"></div>'
+ scrollTo(0,0)
+ }
+ try{const req=db.transaction('games').objectStore('games').getAll();req.onsuccess=()=>show(req.result);req.onerror=storageError}catch{storageError()}
+}
+function newGame(){
+ modal('Naujas žaidimas','<label for="newTitle">Pavadinimas</label><input id="newTitle" maxlength="90" placeholder="Mano protmūšis"><div class="flex end">'+b('Atšaukti','dlg.close()','plain')+b('Sukurti','createNamed()','main','plus')+'</div>')
+ $('newTitle').focus();$('newTitle').onkeydown=e=>{if(e.key==='Enter')createNamed()}
+}
+function createNamed(){
+ const x=fresh();x.title=$('newTitle').value.trim()||x.title
+ g=x;collection=[];change()
+}
+function selectGame(i,play){
+ pendingSave=Promise.resolve(true)
+ g=collection[i];collection=[];selected='';playing=false;dlg.close()
+ try{localStorage.setItem('activeGame',g.id)}catch{}
+ storage('Išsaugota naršyklėje')
+ if(play)start();else render()
+ scrollTo(0,0)
+}
+function gameOptions(i){
+ modal(collection[i].title,'<div class="flex end">'+b('Atsisiųsti kopiją','downloadGame(collection['+i+'])','','save')+b('Ištrinti žaidimą','delGame('+i+')','plain red')+'</div>')
+}
+function delGame(i){
+ const x=collection[i]
+ if(!confirm('Ištrinti žaidimą „'+x.title+'“ ir visus jo klausimus iš šios naršyklės?'))return
+ const tx=db.transaction('games','readwrite');tx.objectStore('games').delete(x.id)
+ tx.oncomplete=()=>{dlg.close();library()};tx.onabort=()=>say('Žaidimo ištrinti nepavyko.')
+}
+function downloadJSON(name,parts){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function downloadGame(x=g){downloadJSON(x.title,[JSON.stringify(x)])}
+function downloadAll(){
+ const parts=['{"format":"ProtoKates-1","games":[']
+ collection.forEach((x,i)=>{if(i)parts.push(',');parts.push(JSON.stringify(x))})
+ parts.push(']}');downloadJSON('Proto-kates-'+new Date().toISOString().slice(0,10),parts)
+}
+
+async function goHome(){
+ if(!await pendingSave){say('Žaidimas neišsaugotas. Pirmiausia atsisiųsk kopiją.');return}
+ library()
+}
+function checkGame(x){
+const str=s=>typeof s==='string',arr=(v,test)=>Array.isArray(v)&&v.length&&v.every(test),r=x.run
+if(!str(x.title)||!arr(x.cats,str)||!arr(x.teams,str)||!arr(x.points,valid)||!x.cells||x.cells.constructor!==Object)throw 0
+for(let [k,v] of Object.entries(x.cells)){let [i,j]=k.split('-').map(Number);if(k!==i+'-'+j||!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>=x.cats.length||j>=x.points.length||!str(v.q)||!str(v.a)||!imageOK(v.qi)||!imageOK(v.ai)||!validSong(v.song))throw 0}
+if(r&&(!arr(r.scores,Number.isSafeInteger)||r.scores.length!==x.teams.length||!Array.isArray(r.done)||!r.done.every(k=>str(k)&&Object.hasOwn(x.cells,k))))throw 0
+
+ if(r&&new Set(r.done).size!==r.done.length)throw 0
+ return {...x,id:crypto.randomUUID(),updated:Date.now()}
+}
+async function importGame(f){
+ if(!f)return
+ let copies
+ try{
+  const data=JSON.parse(await f.text())
+  copies=(data.format==='ProtoKates-1'?data.games:[data]).map(checkGame)
+  if(!copies.length)throw 0
+ }catch{return say('Nepavyko perskaityti žaidimų kopijos. Patikrink JSON failą.')}
+ if(!confirm('Pridėti žaidimų iš kopijos ('+copies.length+')? Visi esami žaidimai liks nepakeisti.'))return
+ let tx
+ try{
+  tx=db.transaction('games','readwrite')
+  tx.oncomplete=()=>{library();say('Pridėta žaidimų · '+copies.length)}
+  tx.onabort=()=>say('Kopijos išsaugoti nepavyko. Patikrink laisvą vietą.')
+  const store=tx.objectStore('games')
+  for(const x of copies)store.add(x)
+ }catch{if(tx)tx.abort();say('Kopijos įkelti nepavyko.')}
+}
+boot()
+</script></html>
